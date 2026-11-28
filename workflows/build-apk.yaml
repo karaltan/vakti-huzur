@@ -1,0 +1,50 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu İndir
+        uses: actions/checkout@v4
+
+      - name: Node.js Kurulumu
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 Kurulumu
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Web Dosyalarını Hazırla
+        run: |
+          mkdir -p www
+          cp index.html manifest.json sw.js icon.svg www/
+
+      - name: Capacitor Kur ve Android Projesini Oluştur
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Vakt-i Huzur" "com.vaktihuzur.app" --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Debug APK Derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK Dosyasını Yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vakti-Huzur-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
