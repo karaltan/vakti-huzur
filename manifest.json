@@ -1,0 +1,19 @@
+{
+  "name": "Vakt-i Huzur - Namaz Vakitleri & Ayet",
+  "short_name": "Vakt-i Huzur",
+  "description": "Arka planda çalışan, namaz vaktine 15 dakika kala sesli ve görsel uyarı gönderen, rastgele ayetler sunan İslami hatırlatıcı.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#031511",
+  "theme_color": "#031511",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
