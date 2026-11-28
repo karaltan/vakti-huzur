@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Vakt-i Huzur - Namaz Vakitleri & Rastgele Ayet</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png" />
   <style>
     :root {
       --bg-dark: #031511;
@@ -505,7 +505,6 @@
     let audioCtx = null;
     let currentAyetIndex = 0;
 
-    // GitHub Pages Service Worker Kaydı (Relative Path)
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(err => {
@@ -584,14 +583,15 @@
           navigator.serviceWorker.ready.then(reg => {
             reg.showNotification(`🕌 ${prayerLabel} Vaktine 15 Dakika Kaldı`, {
               body: `${prayerLabel} vakti (${timeStr}) yaklaşıyor.`,
-              icon: "./icon.svg",
+              icon: "./icon-192.png",
               vibrate: [300, 150, 300]
             });
           }).catch(() => {});
         } else {
           try {
             new Notification(`🕌 ${prayerLabel} Vaktine 15 Dakika Kaldı`, {
-              body: `${prayerLabel} vakti (${timeStr}) yaklaşıyor.`
+              body: `${prayerLabel} vakti (${timeStr}) yaklaşıyor.`,
+              icon: "./icon-192.png"
             });
           } catch (e) {}
         }
@@ -693,7 +693,6 @@
       }
     }
 
-    // Arka Plan Web Worker Zamanlayıcı
     const workerBlob = new Blob([`
       setInterval(() => {
         postMessage("tick");
